@@ -1,0 +1,723 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Document{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="h3 text-gradient-primary mb-2">
+                <i class="fas fa-file-circle-plus me-2"></i>Nouveau Document
+            </h1>
+            <p class="text-muted mb-0">Créer un nouveau document médical</p>
+        </div>
+        <a href="{{ path('app_document_index') }}" class="btn btn-gradient-outline">
+            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+        </a>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card document-form-card">
+        <div class="card-header document-form-header">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="card-title mb-0 text-white">
+                        <i class="fas fa-file-alt me-2"></i>Formulaire de Document
+                    </h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge badge-info-glow">
+                        <i class="fas fa-info-circle me-1"></i>Informations requises
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body form-body">
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-10">
+                    <div class="form-wrapper">
+                        {{ include('document/_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer form-footer">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 form-note">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Champs marqués d'un <span class="required-asterisk">*</span> sont obligatoires
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="{{ path('app_document_index') }}" class="btn btn-gradient-light">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Professional CSS with Colors -->
+<style>
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #4895ef;
+    --secondary: #7209b7;
+    --success: #4cc9f0;
+    --warning: #f72585;
+    --info: #4895ef;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #560bad 100%);
+    --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--primary-light) 100%);
+    --gradient-info: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%);
+    --gradient-document: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+    --shadow-sm: 0 2px 8px rgba(67, 97, 238, 0.08);
+    --shadow-md: 0 4px 20px rgba(67, 97, 238, 0.12);
+    --shadow-lg: 0 8px 40px rgba(67, 97, 238, 0.15);
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+}
+
+/* Enhanced Card Design */
+.document-form-card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
+}
+
+.document-form-header {
+    background: var(--gradient-document);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.document-form-header .card-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Enhanced Form Body */
+.form-body {
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #fafbff 0%, #ffffff 100%);
+}
+
+.form-wrapper {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(67, 97, 238, 0.1);
+    position: relative;
+}
+
+.form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-document);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+/* Enhanced Form Elements */
+.form-control {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e2e8f0;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #ffffff;
+    color: var(--dark);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.form-control:hover {
+    border-color: #cbd5e0;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    display: block;
+}
+
+.form-select {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e2e8f0;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Enhanced Buttons */
+.btn-gradient-primary {
+    background: var(--gradient-document);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-gradient-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-gradient-primary:hover::before {
+    left: 100%;
+}
+
+.btn-gradient-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-gradient-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-outline:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-gradient-light {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e0;
+    color: #64748b;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-light:hover {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Enhanced Badges */
+.badge-info-glow {
+    background: var(--gradient-info);
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3); }
+    50% { box-shadow: 0 4px 20px rgba(72, 149, 239, 0.5); }
+    100% { box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3); }
+}
+
+/* Enhanced Footer */
+.form-footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid rgba(67, 97, 238, 0.1);
+    padding: 1.5rem 2rem;
+}
+
+.form-note {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.required-asterisk {
+    color: var(--warning);
+    font-weight: bold;
+}
+
+/* Enhanced Text Gradients */
+.text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Enhanced Form Groups */
+.form-group {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group.focused .form-label {
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+/* Enhanced Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.document-form-card {
+    animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Document-specific Styles */
+.document-type-select {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+    border: 2px dashed #cbd5e0;
+    border-radius: var(--border-radius-sm);
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.document-type-select:hover {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #e6f0ff 0%, #d6e4ff 100%);
+}
+
+.document-type-select:focus-within {
+    border-color: var(--primary);
+    border-style: solid;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* File Upload Enhancement */
+.file-upload-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: var(--border-radius-sm);
+    padding: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.file-upload-area:hover {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+}
+
+.file-upload-area.dragover {
+    border-color: var(--success);
+    background: linear-gradient(135deg, #f0fff4 0%, #e6ffed 100%);
+}
+
+.file-upload-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 1rem;
+    }
+    
+    .form-body {
+        padding: 1.5rem;
+    }
+    
+    .form-wrapper {
+        padding: 2rem 1.5rem;
+    }
+    
+    .document-form-header {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .form-footer {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .card-footer .row {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .card-footer .text-end {
+        text-align: center !important;
+    }
+    
+    .file-upload-area {
+        padding: 1.5rem;
+    }
+    
+    .file-upload-icon {
+        font-size: 2.5rem;
+    }
+}
+
+/* Enhanced Validation States */
+.is-invalid {
+    border-color: var(--warning);
+    background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+}
+
+.is-valid {
+    border-color: var(--success);
+    background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+}
+
+.invalid-feedback {
+    color: var(--warning);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* Enhanced Custom Controls */
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+/* Enhanced Submit Button */
+.btn-submit {
+    background: var(--gradient-document);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 1.125rem 2.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+}
+
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+/* Enhanced Loading States */
+.btn-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 50%;
+    left: 50%;
+    margin-left: -0.625rem;
+    margin-top: -0.625rem;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Focus Management */
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Professional Hover Effects */
+.form-wrapper:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* Document Preview Styles */
+.document-preview {
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius-sm);
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.document-preview-placeholder {
+    color: #64748b;
+    text-align: center;
+}
+
+.document-preview-placeholder i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+</style>
+
+<!-- Enhanced JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced animations
+    const card = document.querySelector('.document-form-card');
+    if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px) scale(0.95)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+        }, 100);
+    }
+    
+    // Enhanced form interactions
+    const formInputs = document.querySelectorAll('.form-control, .form-select, textarea');
+    formInputs.forEach(input => {
+        // Enhanced focus states
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+            this.style.background = 'linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+            this.style.background = '#ffffff';
+        });
+        
+        // Real-time validation with enhanced visuals
+        input.addEventListener('input', function() {
+            this.classList.remove('is-invalid', 'is-valid');
+            
+            if (this.hasAttribute('required') && !this.value.trim()) {
+                this.classList.add('is-invalid');
+                this.style.borderColor = 'var(--warning)';
+            } else if (this.value.trim()) {
+                this.classList.add('is-valid');
+                this.style.borderColor = 'var(--success)';
+            } else {
+                this.style.borderColor = '#e2e8f0';
+            }
+        });
+    });
+    
+    // File upload enhancement
+    const fileInputs = document.querySelectorAll('input[type="file"]');
+    fileInputs.forEach(input => {
+        const uploadArea = input.closest('.file-upload-area') || input.parentElement;
+        
+        if (uploadArea) {
+            // Drag and drop functionality
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                input.files = e.dataTransfer.files;
+                
+                // Trigger change event
+                const event = new Event('change', { bubbles: true });
+                input.dispatchEvent(event);
+            });
+            
+            // Update display when file is selected
+            input.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const fileName = this.files[0].name;
+                    const fileSize = (this.files[0].size / 1024 / 1024).toFixed(2);
+                    
+                    let previewText = uploadArea.querySelector('.file-preview-text');
+                    if (!previewText) {
+                        previewText = document.createElement('div');
+                        previewText.className = 'file-preview-text mt-2';
+                        uploadArea.appendChild(previewText);
+                    }
+                    
+                    previewText.innerHTML = `
+                        <div class="alert alert-success mt-2">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>${fileName}</strong> (${fileSize} MB)
+                        </div>
+                    `;
+                }
+            });
+        }
+    });
+    
+    // Enhanced form submission
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            // Enhanced validation
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                    
+                    // Create enhanced error message
+                    if (!field.nextElementSibling || !field.nextElementSibling.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Ce champ est obligatoire';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                
+                // Enhanced error display
+                const existingAlert = form.querySelector('.alert-danger');
+                if (existingAlert) existingAlert.remove();
+                
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger mt-3';
+                errorDiv.style.background = 'linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%)';
+                errorDiv.style.border = '1px solid var(--warning)';
+                errorDiv.style.borderRadius = 'var(--border-radius-sm)';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Veuillez corriger les erreurs ci-dessous avant de soumettre le formulaire.';
+                form.prepend(errorDiv);
+                
+                // Smooth scroll to first error
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    firstError.focus();
+                }
+            } else {
+                // Enhanced loading state
+                if (submitBtn) {
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Création du document...';
+                }
+            }
+        });
+    }
+    
+    // Document type specific enhancements
+    const documentTypeSelect = document.querySelector('select[name*="type"]');
+    if (documentTypeSelect) {
+        documentTypeSelect.addEventListener('change', function() {
+            const selectedValue = this.value.toLowerCase();
+            const formWrapper = document.querySelector('.form-wrapper');
+            
+            // Remove previous type classes
+            formWrapper.classList.remove('document-prescription', 'document-rapport', 'document-analyse', 'document-other');
+            
+            // Add current type class
+            if (selectedValue) {
+                formWrapper.classList.add(`document-${selectedValue}`);
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

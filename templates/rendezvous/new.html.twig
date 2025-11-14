@@ -1,0 +1,783 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="h3 text-gradient-primary mb-2">
+                <i class="fas fa-calendar-plus me-2"></i>Nouveau Rendez-vous
+            </h1>
+            <p class="text-muted mb-0">Programmer un nouveau rendez-vous médical</p>
+        </div>
+        <a href="{{ path('app_rendezvous_index') }}" class="btn btn-gradient-outline">
+            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+        </a>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card rendezvous-form-card">
+        <div class="card-header rendezvous-form-header">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="card-title mb-0 text-white">
+                        <i class="fas fa-clock me-2"></i>Formulaire Rendez-vous
+                    </h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge badge-info-glow">
+                        <i class="fas fa-info-circle me-1"></i>Planification requise
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body form-body">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-8 col-md-10"> <!-- Reduced width for better centering -->
+                    <div class="form-wrapper text-center"> <!-- Added text-center -->
+                        {{ include('rendezvous/_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer form-footer">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 form-note">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Champs marqués d'un <span class="required-asterisk">*</span> sont obligatoires
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="{{ path('app_rendezvous_index') }}" class="btn btn-gradient-light">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Professional CSS with Colors -->
+<style>
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #4895ef;
+    --secondary: #7209b7;
+    --success: #4cc9f0;
+    --warning: #f72585;
+    --info: #4895ef;
+    --rendezvous: #ff9e00;
+    --rendezvous-dark: #e68900;
+    --rendezvous-light: #ffb74d;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #560bad 100%);
+    --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--primary-light) 100%);
+    --gradient-info: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%);
+    --gradient-rendezvous: linear-gradient(135deg, var(--rendezvous) 0%, var(--primary) 100%);
+    --shadow-sm: 0 2px 8px rgba(255, 158, 0, 0.08);
+    --shadow-md: 0 4px 20px rgba(255, 158, 0, 0.12);
+    --shadow-lg: 0 8px 40px rgba(255, 158, 0, 0.15);
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+}
+
+/* Enhanced Card Design */
+.rendezvous-form-card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff 0%, #fffaf0 100%);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.rendezvous-form-header {
+    background: var(--gradient-rendezvous);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rendezvous-form-header .card-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Enhanced Form Body */
+.form-body {
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #fffdf0 0%, #ffffff 100%);
+}
+
+.form-wrapper {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(255, 158, 0, 0.1);
+    position: relative;
+}
+
+.form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-rendezvous);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+/* Centered Form Styles */
+.form-wrapper form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.form-group {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 0;
+}
+
+.form-row {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Enhanced Form Elements */
+.form-control {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e2e8f0;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #ffffff;
+    color: var(--dark);
+    text-align: center;
+}
+
+.form-control:focus {
+    border-color: var(--rendezvous);
+    box-shadow: 0 0 0 3px rgba(255, 158, 0, 0.1);
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.form-control:hover {
+    border-color: #cbd5e0;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    display: block;
+    text-align: center;
+}
+
+.form-select {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e2e8f0;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    text-align: center;
+}
+
+.form-select:focus {
+    border-color: var(--rendezvous);
+    box-shadow: 0 0 0 3px rgba(255, 158, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Enhanced Buttons */
+.btn-gradient-primary {
+    background: var(--gradient-rendezvous);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-gradient-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-gradient-primary:hover::before {
+    left: 100%;
+}
+
+.btn-gradient-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-gradient-outline {
+    background: transparent;
+    border: 2px solid var(--rendezvous);
+    color: var(--rendezvous);
+    font-weight: 600;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-outline:hover {
+    background: var(--rendezvous);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-gradient-light {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e0;
+    color: #64748b;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-light:hover {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Enhanced Badges */
+.badge-info-glow {
+    background: var(--gradient-info);
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3); }
+    50% { box-shadow: 0 4px 20px rgba(72, 149, 239, 0.5); }
+    100% { box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3); }
+}
+
+/* Enhanced Footer */
+.form-footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid rgba(255, 158, 0, 0.1);
+    padding: 1.5rem 2rem;
+}
+
+.form-note {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.required-asterisk {
+    color: var(--warning);
+    font-weight: bold;
+}
+
+/* Enhanced Text Gradients */
+.text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Enhanced Form Groups */
+.form-group {
+    position: relative;
+}
+
+.form-group.focused .form-label {
+    color: var(--rendezvous);
+    transform: translateX(5px);
+}
+
+/* RendezVous-specific Styles */
+.scheduling-section {
+    background: linear-gradient(135deg, #fffaf0 0%, #fff5e6 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius-sm);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--rendezvous);
+    text-align: center;
+}
+
+.scheduling-section h6 {
+    color: var(--rendezvous-dark);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scheduling-section h6 i {
+    margin-right: 0.5rem;
+}
+
+/* DateTime Picker Enhancement */
+.datetime-input {
+    background: linear-gradient(135deg, #fffaf0 0%, #fff5e6 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius-sm);
+    padding: 1rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.datetime-input:focus-within {
+    border-color: var(--rendezvous);
+    box-shadow: 0 0 0 3px rgba(255, 158, 0, 0.1);
+}
+
+.datetime-preview {
+    background: linear-gradient(135deg, var(--gradient-success));
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Enhanced Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rendezvous-form-card {
+    animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 1rem;
+    }
+    
+    .form-body {
+        padding: 1.5rem;
+    }
+    
+    .form-wrapper {
+        padding: 2rem 1.5rem;
+    }
+    
+    .rendezvous-form-header {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .form-footer {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .card-footer .row {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .card-footer .text-end {
+        text-align: center !important;
+    }
+    
+    .scheduling-section {
+        padding: 1rem;
+    }
+    
+    .form-group {
+        max-width: 100%;
+    }
+    
+    .btn-gradient-primary {
+        max-width: 100%;
+    }
+}
+
+/* Enhanced Validation States */
+.is-invalid {
+    border-color: var(--warning);
+    background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+}
+
+.is-valid {
+    border-color: var(--success);
+    background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+}
+
+.invalid-feedback {
+    color: var(--warning);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Enhanced Custom Controls */
+.form-check-input:checked {
+    background-color: var(--rendezvous);
+    border-color: var(--rendezvous);
+}
+
+.form-check-input:focus {
+    border-color: var(--rendezvous);
+    box-shadow: 0 0 0 3px rgba(255, 158, 0, 0.1);
+}
+
+/* Enhanced Submit Button */
+.btn-submit {
+    background: var(--gradient-rendezvous);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 1.125rem 2.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 400px;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+}
+
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+/* Enhanced Loading States */
+.btn-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 50%;
+    left: 50%;
+    margin-left: -0.625rem;
+    margin-top: -0.625rem;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Focus Management */
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 2px solid var(--rendezvous);
+    outline-offset: 2px;
+}
+
+/* Professional Hover Effects */
+.form-wrapper:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* Form Field Icons */
+.form-field-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--rendezvous);
+    z-index: 10;
+}
+
+.form-control {
+    padding-left: 3rem;
+}
+
+/* Centered form specific adjustments */
+.text-center .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.text-center .form-label {
+    width: 100%;
+}
+
+.text-center .form-control,
+.text-center .form-select {
+    text-align: center;
+}
+</style>
+
+<!-- Enhanced JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced animations
+    const card = document.querySelector('.rendezvous-form-card');
+    if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px) scale(0.95)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+        }, 100);
+    }
+    
+    // Center all form elements
+    const formGroups = document.querySelectorAll('.form-group');
+    formGroups.forEach(group => {
+        group.style.display = 'flex';
+        group.style.flexDirection = 'column';
+        group.style.alignItems = 'center';
+        group.style.width = '100%';
+    });
+    
+    // Enhanced form interactions
+    const formInputs = document.querySelectorAll('.form-control, .form-select, textarea');
+    formInputs.forEach(input => {
+        // Enhanced focus states
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+            this.style.background = 'linear-gradient(135deg, #ffffff 0%, #fffaf0 100%)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+            this.style.background = '#ffffff';
+        });
+        
+        // Real-time validation with enhanced visuals
+        input.addEventListener('input', function() {
+            this.classList.remove('is-invalid', 'is-valid');
+            
+            if (this.hasAttribute('required') && !this.value.trim()) {
+                this.classList.add('is-invalid');
+                this.style.borderColor = 'var(--warning)';
+            } else if (this.value.trim()) {
+                this.classList.add('is-valid');
+                this.style.borderColor = 'var(--success)';
+            } else {
+                this.style.borderColor = '#e2e8f0';
+            }
+        });
+    });
+    
+    // DateTime functionality
+    const dateInput = document.querySelector('input[type="datetime-local"], input[type="date"][name*="date"]');
+    
+    if (dateInput) {
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        
+        // Update datetime preview
+        dateInput.addEventListener('change', updateDateTimePreview);
+    }
+    
+    function updateDateTimePreview() {
+        const dateValue = dateInput.value;
+        
+        if (dateValue) {
+            const dateObj = new Date(dateValue);
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric'
+            };
+            
+            const previewText = dateObj.toLocaleDateString('fr-FR', options);
+            
+            // Create or update preview element
+            let previewElement = document.querySelector('.datetime-preview');
+            if (!previewElement) {
+                previewElement = document.createElement('div');
+                previewElement.className = 'datetime-preview';
+                dateInput.parentNode.appendChild(previewElement);
+            }
+            
+            previewElement.innerHTML = `<i class="fas fa-calendar-check"></i>${previewText}`;
+            
+            // Check if date is in the future
+            const now = new Date();
+            if (dateObj < now) {
+                previewElement.style.background = 'linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%)';
+                previewElement.innerHTML = `<i class="fas fa-exclamation-triangle"></i>Date passée - ${previewText}`;
+            }
+        }
+    }
+    
+    // Enhanced form submission
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            // Enhanced validation
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                    
+                    // Create enhanced error message
+                    if (!field.nextElementSibling || !field.nextElementSibling.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Ce champ est obligatoire';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                }
+            });
+            
+            // Validate date is not in the past
+            if (dateInput && dateInput.value) {
+                const selectedDate = new Date(dateInput.value);
+                const now = new Date();
+                
+                if (selectedDate < now) {
+                    isValid = false;
+                    dateInput.classList.add('is-invalid');
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'invalid-feedback';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>La date ne peut pas être dans le passé';
+                    dateInput.parentNode.appendChild(errorDiv);
+                }
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                
+                // Enhanced error display
+                const existingAlert = form.querySelector('.alert-danger');
+                if (existingAlert) existingAlert.remove();
+                
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger mt-3';
+                errorDiv.style.background = 'linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%)';
+                errorDiv.style.border = '1px solid var(--warning)';
+                errorDiv.style.borderRadius = 'var(--border-radius-sm)';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Veuillez corriger les erreurs ci-dessous avant de soumettre le formulaire.';
+                form.prepend(errorDiv);
+                
+                // Smooth scroll to first error
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    firstError.focus();
+                }
+            } else {
+                // Enhanced loading state
+                if (submitBtn) {
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Programmation du rendez-vous...';
+                }
+            }
+        });
+    }
+    
+    // Auto-generate rendezvous ID if needed
+    const idRendezvousInput = document.querySelector('input[name*="idRendezvous"], input[name*="rendezvous_id"]');
+    if (idRendezvousInput && !idRendezvousInput.value) {
+        // Generate a simple ID (in real app, this would come from backend)
+        const timestamp = new Date().getTime().toString().slice(-6);
+        const randomNum = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+        idRendezvousInput.value = `RDV-${timestamp}${randomNum}`;
+    }
+    
+    // Initialize datetime preview if values exist
+    if (dateInput && dateInput.value) {
+        updateDateTimePreview();
+    }
+});
+</script>
+{% endblock %}

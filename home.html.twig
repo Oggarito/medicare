@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">Bienvenue dans l'Application Symfony</h1>
+    <p>Utilisez les boutons ci-dessous pour naviguer vers vos entités :</p>
+    
+    <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+        <a href="{{ path('patient_index') }}" class="btn btn-primary btn-lg">Patients</a>
+        <a href="{{ path('rendez_vous_index') }}" class="btn btn-secondary btn-lg">Rendez-vous</a>
+        <a href="{{ path('consultation_index') }}" class="btn btn-success btn-lg">Consultations</a>
+        <a href="{{ path('document_index') }}" class="btn btn-info btn-lg">Documents</a>
+    </div>
+</div>
+{% endblock %}

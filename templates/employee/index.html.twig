@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Employés{% endblock %}
+
+{% block body %}
+
+<div class="card employee-card glass-effect">
+    <div class="card-header employee-card-header gradient-primary">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h5 class="card-title mb-0 text-white">
+                    <i class="fas fa-list me-2"></i>Liste des Employés
+                </h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0 gradient-light">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 employee-table">
+                <thead class="gradient-secondary text-white">
+                    <tr>
+                        <th class="px-4">ID</th>
+                        <th>Nom Complet</th>
+                        <th>Email</th>
+                        <th>CIN</th>
+                        <th>Téléphone</th>
+                        <th>Rôle</th>
+                        <th>Date Recrutement</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for employee in employees %}
+                    <tr class="hover-shadow glass-row">
+
+                        <td>
+                            <span class="badge badge-gradient-primary">#{{ employee.id }}</span>
+                        </td>
+
+                        <td>
+                            <h6 class="mb-0 fw-semibold text-primary">
+                                {{ employee.prenom }} {{ employee.nom }}
+                            </h6>
+                            <small class="text-muted">Employé</small>
+                        </td>
+
+                        <td>
+                            <h6 class="mb-0 fw-semibold text-info">{{ employee.email }}</h6>
+                            <small class="text-muted">Email professionnel</small>
+                        </td>
+
+                        <td>
+                            <span class="badge badge-gradient-warning">{{ employee.cin }}</span>
+                        </td>
+
+                        <td>
+                            <span class="badge badge-gradient-success">{{ employee.numtel }}</span>
+                        </td>
+
+                        <td>
+                            <span class="badge badge-gradient-primary">{{ employee.role }}</span>
+                        </td>
+
+                        <td>
+                            {{ employee.daterecrutement ? employee.daterecrutement|date('d/m/Y') : 'Non définie' }}
+                        </td>
+
+                        <td class="text-end">
+                            <div class="btn-group" role="group">
+
+                                <a href="{{ path('app_employee_show', {'id': employee.id}) }}"
+                                   class="btn btn-sm btn-gradient-info">
+                                    <i class="fas fa-eye me-1"></i>Voir
+                                </a>
+
+                                <a href="{{ path('app_employee_edit', {'id': employee.id}) }}"
+                                   class="btn btn-sm btn-gradient-warning">
+                                    <i class="fas fa-edit me-1"></i>Modifier
+                                </a>
+
+                                <form method="post"
+                                      action="{{ path('app_employee_delete', {'id': employee.id}) }}"
+                                      onsubmit="return confirm('Supprimer cet employé ?');"
+                                      style="display: inline;">
+                                    <input type="hidden" name="_token"
+                                           value="{{ csrf_token('delete' ~ employee.id) }}">
+                                    <button class="btn btn-sm btn-gradient-danger">
+                                        <i class="fas fa-trash me-1"></i>Supprimer
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5">
+                            <div class="empty-state gradient-light rounded">
+                                <i class="fas fa-users fa-3x text-gradient-primary mb-3"></i>
+                                <h5 class="text-gradient-primary">Aucun employé trouvé</h5>
+                                <p class="text-muted mb-4">Commencez par ajouter un nouvel employé</p>
+                                <a href="{{ path('app_employee_new') }}" class="btn btn-gradient-primary">
+                                    <i class="fas fa-user-plus me-2"></i>Ajouter le premier employé
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

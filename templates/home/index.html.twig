@@ -1,0 +1,150 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil – Tableau de Bord{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-5">
+
+    <!-- PAGE TITLE -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 text-gradient-primary fw-bold">
+            <i class="fas fa-hospital-user me-3"></i>Tableau de Bord Medicare
+        </h1>
+        <p class="text-muted">
+            Accédez rapidement à toutes les sections de gestion de l’établissement
+        </p>
+    </div>
+
+    <!-- DASHBOARD CARDS GRID -->
+    <div class="row g-4">
+
+        <!-- PATIENTS -->
+        <div class="col-lg-4 col-md-6">
+            <a href="{{ path('app_patient_index') }}" class="card home-card gradient-primary text-decoration-none">
+                <div class="card-body text-center text-white">
+                    <div class="icon-box mb-3">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Gestion des Patients</h4>
+                    <p>Voir, ajouter et gérer les patients</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- MEDECINS -->
+        <div class="col-lg-4 col-md-6">
+            <a href="{{ path('app_medecin_index') }}" class="card home-card gradient-secondary text-decoration-none">
+                <div class="card-body text-center text-white">
+                    <div class="icon-box mb-3">
+                        <i class="fas fa-user-md fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Gestion des Médecins</h4>
+                    <p>Spécialités, disponibilité, rendez-vous</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- RENDEZ-VOUS -->
+        <div class="col-lg-4 col-md-6">
+            <a href="{{ path('app_rendezvous_index') }}" class="card home-card gradient-info text-decoration-none">
+                <div class="card-body text-center text-white">
+                    <div class="icon-box mb-3">
+                        <i class="fas fa-calendar-check fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Gestion des Rendez-vous</h4>
+                    <p>Planifier et suivre les rendez-vous</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- CONSULTATIONS -->
+        <div class="col-lg-4 col-md-6">
+            <a href="{{ path('app_consultation_index') }}" class="card home-card gradient-success text-decoration-none">
+                <div class="card-body text-center text-white">
+                    <div class="icon-box mb-3">
+                        <i class="fas fa-file-medical fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Consultations</h4>
+                    <p>Historique et gestion des consultations</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- DOCUMENTS -->
+        <div class="col-lg-4 col-md-6">
+            <a href="{{ path('app_document_index') }}" class="card home-card gradient-warning text-decoration-none">
+                <div class="card-body text-center text-white">
+                    <div class="icon-box mb-3">
+                        <i class="fas fa-folder-open fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Documents Médicaux</h4>
+                    <p>Fichiers, dossiers, certificats</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- EMPLOYÉS -->
+        <div class="col-lg-4 col-md-6">
+            <a href="{{ path('app_employee_index') }}" class="card home-card gradient-danger text-decoration-none">
+                <div class="card-body text-center text-white">
+                    <div class="icon-box mb-3">
+                        <i class="fas fa-id-badge fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold">Employés</h4>
+                    <p>Gestion du personnel administratif</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+/* Reuse your gradient system */
+:root {
+    --gradient-primary: linear-gradient(135deg, #4361ee, #3a0ca3);
+    --gradient-secondary: linear-gradient(135deg, #7209b7, #560bad);
+    --gradient-success: linear-gradient(135deg, #4cc9f0, #4895ef);
+    --gradient-warning: linear-gradient(135deg, #f72585, #b5179e);
+    --gradient-info: linear-gradient(135deg, #4895ef, #4361ee);
+    --gradient-danger: linear-gradient(135deg, #e63946, #d00000);
+}
+
+.gradient-primary { background: var(--gradient-primary); }
+.gradient-secondary { background: var(--gradient-secondary); }
+.gradient-success { background: var(--gradient-success); }
+.gradient-warning { background: var(--gradient-warning); }
+.gradient-info { background: var(--gradient-info); }
+.gradient-danger { background: var(--gradient-danger); }
+
+.home-card {
+    border-radius: 1.3rem;
+    padding: 1rem;
+    color: white;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+.home-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(5px);
+    margin: auto;
+}
+.text-gradient-primary {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,1029 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Médecin{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="h3 text-gradient-primary mb-2">
+                <i class="fas fa-user-md me-2"></i>Nouveau Médecin
+            </h1>
+            <p class="text-muted mb-0">Ajouter un nouveau médecin à l'établissement</p>
+        </div>
+        <a href="{{ path('app_medecin_index') }}" class="btn btn-gradient-outline">
+            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+        </a>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card medecin-form-card">
+        <div class="card-header medecin-form-header">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="card-title mb-0 text-white">
+                        <i class="fas fa-stethoscope me-2"></i>Formulaire Médecin
+                    </h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge badge-info-glow">
+                        <i class="fas fa-info-circle me-1"></i>Informations médicales requises
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body form-body">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-8 col-md-10">
+                    <div class="form-wrapper text-center">
+                        {{ form_start(form) }}
+                        
+                        <!-- Personal Information Section -->
+                        <div class="personal-info-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-user me-2"></i>Informations Personnelles
+                            </h6>
+                            <div class="form-row">
+                                {% if form.nom is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.nom, 'Nom', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le nom'}}) }}
+                                    {{ form_errors(form.nom) }}
+                                </div>
+                                {% endif %}
+                                
+                                {% if form.prenom is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.prenom, 'Prénom', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le prénom'}}) }}
+                                    {{ form_errors(form.prenom) }}
+                                </div>
+                                {% endif %}
+                                
+                                {% if form.email is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'email@exemple.com'}}) }}
+                                    {{ form_errors(form.email) }}
+                                </div>
+                                {% endif %}
+                                
+                                {% if form.telephone is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.telephone, 'Téléphone', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.telephone, {'attr': {'class': 'form-control', 'placeholder': '+33 1 23 45 67 89'}}) }}
+                                    {{ form_errors(form.telephone) }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Centered Medical Information Section -->
+                        <div class="centered-medical-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-stethoscope me-2"></i>Informations Médicales
+                            </h6>
+                            
+                            <div class="centered-fields">
+                                <!-- Specialite Field -->
+                                {% if form.specialite is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-user-md medical-icon"></i>
+                                        <span class="field-label">{{ form_label(form.specialite, 'Spécialité', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.specialite, {'attr': {'class': 'form-control specialite-select centered-input'}}) }}
+                                        {{ form_errors(form.specialite) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Disponibilite Field -->
+                                {% if form.disponibilite is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-calendar-check medical-icon"></i>
+                                        <span class="field-label">{{ form_label(form.disponibilite, 'Disponibilité', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        <div class="availability-toggle">
+                                            <span class="availability-badge availability-active" data-value="1">
+                                                <i class="fas fa-check me-1"></i>Disponible
+                                            </span>
+                                            <span class="availability-badge availability-inactive" data-value="0">
+                                                <i class="fas fa-times me-1"></i>Indisponible
+                                            </span>
+                                        </div>
+                                        {{ form_widget(form.disponibilite, {'attr': {'class': 'availability-hidden'}}) }}
+                                        {{ form_errors(form.disponibilite) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Nbr Rendezvous Field -->
+                                {% if form.nbrRendezvous is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-users medical-icon"></i>
+                                        <span class="field-label">{{ form_label(form.nbrRendezvous, 'Nombre de rendez-vous', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.nbrRendezvous, {'attr': {'class': 'form-control capacity-input centered-input', 'placeholder': 'Nombre maximum de rendez-vous par jour'}}) }}
+                                        {{ form_errors(form.nbrRendezvous) }}
+                                        <div class="capacity-indicator">
+                                            <small class="text-muted">Capacité quotidienne</small>
+                                            <div class="capacity-dots">
+                                                <!-- Dots will be populated by JavaScript -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Save Button Centered -->
+                        <div class="centered-submit-section">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-save me-2"></i>Enregistrer le Médecin
+                            </button>
+                        </div>
+                        
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer form-footer">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 form-note">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Champs marqués d'un <span class="required-asterisk">*</span> sont obligatoires
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="{{ path('app_medecin_index') }}" class="btn btn-gradient-light">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Professional CSS with Colors -->
+<style>
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #4895ef;
+    --secondary: #7209b7;
+    --success: #4cc9f0;
+    --warning: #f72585;
+    --info: #4895ef;
+    --medical: #06d6a0;
+    --medical-dark: #048a5e;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #560bad 100%);
+    --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--primary-light) 100%);
+    --gradient-info: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%);
+    --gradient-medical: linear-gradient(135deg, var(--medical) 0%, var(--primary) 100%);
+    --shadow-sm: 0 2px 8px rgba(6, 214, 160, 0.08);
+    --shadow-md: 0 4px 20px rgba(6, 214, 160, 0.12);
+    --shadow-lg: 0 8px 40px rgba(6, 214, 160, 0.15);
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+}
+
+/* Enhanced Card Design */
+.medecin-form-card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff 0%, #f0fffa 100%);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.medecin-form-header {
+    background: var(--gradient-medical);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.medecin-form-header .card-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Enhanced Form Body */
+.form-body {
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #fafffd 0%, #ffffff 100%);
+}
+
+.form-wrapper {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(6, 214, 160, 0.1);
+    position: relative;
+}
+
+.form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-medical);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+/* Centered Form Styles */
+.form-wrapper form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.form-group {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 0;
+}
+
+.form-row {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Personal Information Section */
+.personal-info-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 2rem;
+}
+
+.personal-info-section .section-title {
+    color: var(--primary-dark);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Centered Medical Section */
+.centered-medical-section {
+    background: linear-gradient(135deg, #f0fff8 0%, #e6fff2 100%);
+    border: 2px solid rgba(6, 214, 160, 0.2);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    margin: 2rem 0;
+    border-left: 4px solid var(--medical);
+    box-shadow: var(--shadow-sm);
+}
+
+.centered-medical-section .section-title {
+    color: var(--medical-dark);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.centered-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.centered-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field-label-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.field-label {
+    font-weight: 600;
+    color: var(--medical-dark);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.field-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.centered-input {
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Enhanced Form Elements */
+.form-control {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e2e8f0;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #ffffff;
+    color: var(--dark);
+    text-align: center;
+}
+
+.form-control:focus {
+    border-color: var(--medical);
+    box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1);
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.form-control:hover {
+    border-color: #cbd5e0;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    display: block;
+    text-align: center;
+}
+
+.form-select {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e2e8f0;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    text-align: center;
+}
+
+.form-select:focus {
+    border-color: var(--medical);
+    box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Enhanced Buttons */
+.btn-gradient-primary {
+    background: var(--gradient-medical);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-gradient-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-gradient-primary:hover::before {
+    left: 100%;
+}
+
+.btn-gradient-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-gradient-outline {
+    background: transparent;
+    border: 2px solid var(--medical);
+    color: var(--medical);
+    font-weight: 600;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-outline:hover {
+    background: var(--medical);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-gradient-light {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e0;
+    color: #64748b;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-light:hover {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Enhanced Badges */
+.badge-info-glow {
+    background: var(--gradient-info);
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3); }
+    50% { box-shadow: 0 4px 20px rgba(72, 149, 239, 0.5); }
+    100% { box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3); }
+}
+
+/* Enhanced Footer */
+.form-footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-top: 1px solid rgba(6, 214, 160, 0.1);
+    padding: 1.5rem 2rem;
+}
+
+.form-note {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.required-asterisk {
+    color: var(--warning);
+    font-weight: bold;
+}
+
+/* Enhanced Text Gradients */
+.text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Medical-specific Styles */
+.specialite-select {
+    background: linear-gradient(135deg, #f0fff8 0%, #e6fff2 100%);
+    border: 2px solid #cbd5e0;
+    border-radius: var(--border-radius-sm);
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.specialite-select:hover {
+    border-color: var(--medical);
+    background: linear-gradient(135deg, #e6fff2 0%, #d6ffe8 100%);
+}
+
+.specialite-select:focus-within {
+    border-color: var(--medical);
+    border-style: solid;
+    box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1);
+}
+
+/* Availability Toggle Enhancement */
+.availability-toggle {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.availability-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.availability-active {
+    background: var(--gradient-success);
+    color: white;
+    box-shadow: 0 2px 8px rgba(76, 201, 240, 0.3);
+}
+
+.availability-inactive {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+    color: #64748b;
+}
+
+.availability-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.availability-hidden {
+    display: none;
+}
+
+/* Rendez-vous Capacity */
+.capacity-input {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e6f4ff 100%);
+    border: 2px solid #cbd5e0;
+    border-radius: var(--border-radius-sm);
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.capacity-input:focus-within {
+    border-color: var(--medical);
+    box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1);
+}
+
+.capacity-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.capacity-dots {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.capacity-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.capacity-dot.active {
+    background: var(--medical);
+}
+
+/* Centered Submit Section */
+.centered-submit-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(6, 214, 160, 0.2);
+    width: 100%;
+}
+
+.btn-submit {
+    background: var(--gradient-medical);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 1.125rem 2.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 400px;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s;
+}
+
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+/* Medical Icon Styles */
+.medical-icon {
+    color: var(--medical);
+    font-size: 1.1rem;
+}
+
+/* Enhanced Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.medecin-form-card {
+    animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 1rem;
+    }
+    
+    .form-body {
+        padding: 1.5rem;
+    }
+    
+    .form-wrapper {
+        padding: 2rem 1.5rem;
+    }
+    
+    .medecin-form-header {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .form-footer {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .card-footer .row {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .card-footer .text-end {
+        text-align: center !important;
+    }
+    
+    .personal-info-section,
+    .centered-medical-section {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+    
+    .availability-toggle {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .capacity-indicator {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .centered-input {
+        max-width: 250px;
+    }
+    
+    .btn-submit {
+        max-width: 300px;
+    }
+}
+
+/* Enhanced Validation States */
+.is-invalid {
+    border-color: var(--warning);
+    background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+}
+
+.is-valid {
+    border-color: var(--success);
+    background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+}
+
+.invalid-feedback {
+    color: var(--warning);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Enhanced Custom Controls */
+.form-check-input:checked {
+    background-color: var(--medical);
+    border-color: var(--medical);
+}
+
+.form-check-input:focus {
+    border-color: var(--medical);
+    box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.1);
+}
+
+/* Enhanced Loading States */
+.btn-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 50%;
+    left: 50%;
+    margin-left: -0.625rem;
+    margin-top: -0.625rem;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Focus Management */
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 2px solid var(--medical);
+    outline-offset: 2px;
+}
+
+/* Professional Hover Effects */
+.form-wrapper:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+</style>
+
+<!-- Enhanced JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced animations
+    const card = document.querySelector('.medecin-form-card');
+    if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px) scale(0.95)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+        }, 100);
+    }
+    
+    // Enhanced form interactions
+    const formInputs = document.querySelectorAll('.form-control, .form-select, textarea');
+    formInputs.forEach(input => {
+        // Enhanced focus states
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+            this.style.background = 'linear-gradient(135deg, #ffffff 0%, #f0fff8 100%)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+            this.style.background = '#ffffff';
+        });
+        
+        // Real-time validation with enhanced visuals
+        input.addEventListener('input', function() {
+            this.classList.remove('is-invalid', 'is-valid');
+            
+            if (this.hasAttribute('required') && !this.value.trim()) {
+                this.classList.add('is-invalid');
+                this.style.borderColor = 'var(--warning)';
+            } else if (this.value.trim()) {
+                this.classList.add('is-valid');
+                this.style.borderColor = 'var(--success)';
+            } else {
+                this.style.borderColor = '#e2e8f0';
+            }
+        });
+    });
+    
+    // Specialité enhancement
+    const specialiteSelect = document.querySelector('select[name*="specialite"]');
+    if (specialiteSelect) {
+        specialiteSelect.addEventListener('change', function() {
+            const selectedValue = this.value.toLowerCase();
+            const formWrapper = document.querySelector('.form-wrapper');
+            
+            // Remove previous specialite classes
+            formWrapper.classList.remove('specialite-cardio', 'specialite-general', 'specialite-chirurgie', 'specialite-pediatrie');
+            
+            // Add current specialite class
+            if (selectedValue) {
+                formWrapper.classList.add(`specialite-${selectedValue}`);
+                
+                // Update capacity based on specialité
+                updateCapacityBySpecialite(selectedValue);
+            }
+        });
+    }
+    
+    // Capacity indicator
+    function updateCapacityBySpecialite(specialite) {
+        const capacityInput = document.querySelector('input[name*="nbrRendezvous"], input[name*="capacity"]');
+        if (capacityInput) {
+            const capacities = {
+                'cardio': 15,
+                'chirurgie': 10,
+                'pediatrie': 20,
+                'general': 25
+            };
+            
+            if (capacities[specialite]) {
+                capacityInput.value = capacities[specialite];
+                updateCapacityIndicator(capacities[specialite]);
+            }
+        }
+    }
+    
+    function updateCapacityIndicator(capacity) {
+        const indicator = document.querySelector('.capacity-indicator');
+        if (!indicator) return;
+        
+        let dotsHtml = '';
+        const maxDots = 10;
+        const activeDots = Math.min(Math.floor(capacity / 3), maxDots);
+        
+        for (let i = 0; i < maxDots; i++) {
+            dotsHtml += `<div class="capacity-dot ${i < activeDots ? 'active' : ''}"></div>`;
+        }
+        
+        const dotsContainer = indicator.querySelector('.capacity-dots') || document.createElement('div');
+        dotsContainer.className = 'capacity-dots';
+        dotsContainer.innerHTML = dotsHtml;
+        
+        if (!indicator.querySelector('.capacity-dots')) {
+            indicator.appendChild(dotsContainer);
+        }
+    }
+    
+    // Availability toggle
+    const availabilityInput = document.querySelector('input[name*="disponibilite"], input[name*="available"]');
+    if (availabilityInput) {
+        const availabilityBadges = document.querySelectorAll('.availability-badge');
+        
+        // Initialize availability toggle based on current value
+        if (availabilityInput.checked || availabilityInput.value === '1') {
+            availabilityBadges[0].classList.add('availability-active');
+            availabilityBadges[1].classList.add('availability-inactive');
+        } else {
+            availabilityBadges[0].classList.add('availability-inactive');
+            availabilityBadges[1].classList.add('availability-active');
+        }
+        
+        availabilityBadges.forEach(badge => {
+            badge.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                
+                // Update input value
+                if (availabilityInput.type === 'checkbox') {
+                    availabilityInput.checked = value === '1';
+                } else {
+                    availabilityInput.value = value;
+                }
+                
+                // Update badges appearance
+                availabilityBadges.forEach(b => {
+                    b.classList.remove('availability-active', 'availability-inactive');
+                    b.classList.add(b.getAttribute('data-value') === value ? 'availability-active' : 'availability-inactive');
+                });
+            });
+        });
+    }
+    
+    // Enhanced form submission
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            // Enhanced validation
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                    
+                    // Create enhanced error message
+                    if (!field.nextElementSibling || !field.nextElementSibling.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Ce champ est obligatoire';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                
+                // Enhanced error display
+                const existingAlert = form.querySelector('.alert-danger');
+                if (existingAlert) existingAlert.remove();
+                
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger mt-3';
+                errorDiv.style.background = 'linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%)';
+                errorDiv.style.border = '1px solid var(--warning)';
+                errorDiv.style.borderRadius = 'var(--border-radius-sm)';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Veuillez corriger les erreurs ci-dessous avant de soumettre le formulaire.';
+                form.prepend(errorDiv);
+                
+                // Smooth scroll to first error
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    firstError.focus();
+                }
+            } else {
+                // Enhanced loading state
+                if (submitBtn) {
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Création du médecin...';
+                }
+            }
+        });
+    }
+    
+    // Capacity input real-time update
+    const capacityInput = document.querySelector('input[name*="nbrRendezvous"], input[name*="capacity"]');
+    if (capacityInput) {
+        capacityInput.addEventListener('input', function() {
+            updateCapacityIndicator(parseInt(this.value) || 0);
+        });
+        
+        // Initialize capacity indicator
+        updateCapacityIndicator(parseInt(capacityInput.value) || 0);
+    }
+});
+</script>
+{% endblock %}

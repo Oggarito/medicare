@@ -1,0 +1,645 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Employé{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="h3 text-gradient-primary mb-2">
+                <i class="fas fa-user-plus me-2"></i>Nouvel Employé
+            </h1>
+            <p class="text-muted mb-0">Ajouter un nouveau membre à l'équipe</p>
+        </div>
+        <a href="{{ path('app_employee_index') }}" class="btn btn-gradient-outline">
+            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+        </a>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card employee-form-card">
+        <div class="card-header employee-form-header">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="card-title mb-0 text-white">
+                        <i class="fas fa-user-tie me-2"></i>Formulaire d'Employé
+                    </h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="badge badge-info-glow">
+                        <i class="fas fa-info-circle me-1"></i>Informations requises
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body form-body">
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-8 col-md-10">
+                    <div class="form-wrapper text-center">
+                        {{ form_start(form) }}
+                        
+                        <!-- Personal Information Section -->
+                        <div class="personal-info-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-user me-2"></i>Informations Personnelles
+                            </h6>
+                            <div class="form-row">
+                                {% if form.nom is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.nom, 'Nom', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le nom'}}) }}
+                                    {{ form_errors(form.nom) }}
+                                </div>
+                                {% endif %}
+                                
+                                {% if form.prenom is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.prenom, 'Prénom', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le prénom'}}) }}
+                                    {{ form_errors(form.prenom) }}
+                                </div>
+                                {% endif %}
+                                
+                                {% if form.email is defined %}
+                                <div class="form-group">
+                                    {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'email@exemple.com'}}) }}
+                                    {{ form_errors(form.email) }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Centered Security & Contact Information Section -->
+                        <div class="centered-security-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-shield-alt me-2"></i>Informations de Sécurité & Contact
+                            </h6>
+                            
+                            <div class="centered-fields">
+                                <!-- CIN Field -->
+                                {% if form.cin is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-id-card employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.cin, 'CIN', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.cin, {'attr': {'class': 'form-control centered-input', 'placeholder': 'Numéro de CIN'}}) }}
+                                        {{ form_errors(form.cin) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Role Field -->
+                                {% if form.role is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-user-shield employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.role, 'Rôle', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.role, {'attr': {'class': 'form-control role-select centered-input'}}) }}
+                                        {{ form_errors(form.role) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Mot de passe Field -->
+                                {% if form.motdepasse is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-lock employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.motdepasse, 'Mot de passe', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.motdepasse, {'attr': {'class': 'form-control password-input centered-input', 'placeholder': 'Mot de passe sécurisé'}}) }}
+                                        {{ form_errors(form.motdepasse) }}
+                                        <div class="password-strength">
+                                            <small class="text-muted">Force du mot de passe</small>
+                                            <div class="password-strength-bar">
+                                                <div class="password-strength-fill"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Numéro de téléphone Field -->
+                                {% if form.numtel is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-phone employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.numtel, 'Numéro de téléphone', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.numtel, {'attr': {'class': 'form-control phone-input centered-input', 'placeholder': '+212 6XX-XXXXXX'}}) }}
+                                        {{ form_errors(form.numtel) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Date de recrutement Field -->
+                                {% if form.daterecrutement is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-calendar-plus employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.daterecrutement, 'Date de recrutement', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.daterecrutement, {'attr': {'class': 'form-control date-input centered-input', 'type': 'date'}}) }}
+                                        {{ form_errors(form.daterecrutement) }}
+                                        <div class="date-preview">
+                                            <small class="text-muted">Format: AAAA-MM-JJ</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Centered Professional Information Section -->
+                        <div class="centered-professional-section">
+                            <h6 class="section-title">
+                                <i class="fas fa-briefcase me-2"></i>Informations Professionnelles
+                            </h6>
+                            
+                            <div class="centered-fields">
+                                <!-- Department Field -->
+                                {% if form.department is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-building employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.department, 'Département', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.department, {'attr': {'class': 'form-control department-select centered-input'}}) }}
+                                        {{ form_errors(form.department) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Position Field -->
+                                {% if form.position is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-user-tie employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.position, 'Poste', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.position, {'attr': {'class': 'form-control centered-input', 'placeholder': 'Poste occupé'}}) }}
+                                        {{ form_errors(form.position) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Status Field -->
+                                {% if form.status is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-user-check employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.status, 'Statut', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        <div class="status-toggle">
+                                            <span class="status-badge status-active" data-value="1">
+                                                <i class="fas fa-check me-1"></i>Actif
+                                            </span>
+                                            <span class="status-badge status-inactive" data-value="0">
+                                                <i class="fas fa-times me-1"></i>Inactif
+                                            </span>
+                                        </div>
+                                        {{ form_widget(form.status, {'attr': {'class': 'status-hidden'}}) }}
+                                        {{ form_errors(form.status) }}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Salary Field -->
+                                {% if form.salaire is defined %}
+                                <div class="centered-field-group">
+                                    <div class="field-label-wrapper">
+                                        <i class="fas fa-euro-sign employee-icon"></i>
+                                        <span class="field-label">{{ form_label(form.salaire, 'Salaire', {'label_attr': {'class': 'form-label'}}) }}</span>
+                                    </div>
+                                    <div class="field-input-wrapper">
+                                        {{ form_widget(form.salaire, {'attr': {'class': 'form-control centered-input', 'placeholder': 'Salaire mensuel'}}) }}
+                                        {{ form_errors(form.salaire) }}
+                                        <div class="salary-indicator">
+                                            <small class="text-muted">Salaire mensuel brut</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Save Button Centered -->
+                        <div class="centered-submit-section">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-save me-2"></i>Enregistrer l'Employé
+                            </button>
+                        </div>
+                        
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer form-footer">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 form-note">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Champs marqués d'un <span class="required-asterisk">*</span> sont obligatoires
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="{{ path('app_employee_index') }}" class="btn btn-gradient-light">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Professional CSS with Colors -->
+<style>
+
+:root {
+  --med-blue: #2A6F97;
+  --med-blue-dark: #1D4F6E;
+  --med-green: #52B788;
+  --med-green-dark: #40916C;
+  --light-bg: #F6FAFD;
+  --soft-gray: #E9EEF2;
+  --deep-gray: #5A6770;
+  --radius: 8px;
+  --transition: .25s ease;
+}
+
+body {
+  background: var(--light-bg);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.employee-form-card {
+  max-width: 850px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--soft-gray);
+  overflow: hidden;
+}
+
+/* HEADER */
+.employee-form-header {
+  background: linear-gradient(135deg, var(--med-blue), var(--med-blue-dark));
+  color: #fff;
+  padding: 1.5rem;
+}
+
+/* FORM BODY */
+.form-body {
+  padding: 2rem;
+  background: #ffffff;
+}
+
+/* TITLES */
+.section-title {
+  font-weight: 600;
+  color: var(--med-blue-dark);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* BLOCKS */
+.personal-info-section,
+.centered-security-section,
+.centered-professional-section {
+  background: #fdfdfd;
+  border: 1px solid var(--soft-gray);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.8rem;
+  border-radius: var(--radius);
+}
+
+/* INPUTS */
+.form-control {
+  border: 1.8px solid var(--soft-gray);
+  border-radius: var(--radius);
+  padding: .7rem 1rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--med-green);
+  box-shadow: 0 0 0 3px rgba(82,183,136,0.35);
+}
+
+/* BUTTON SUBMIT */
+.btn-submit {
+  background: var(--med-blue);
+  color: white !important;
+  border-radius: var(--radius);
+  padding: .9rem 1.6rem;
+  border: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-submit:hover {
+  background: var(--med-blue-dark);
+}
+
+/* STATUS BADGES */
+.status-badge {
+  padding: .45rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  border: 1px solid var(--soft-gray);
+}
+
+.status-active {
+  background: var(--med-green);
+  color: #fff;
+  border-color: var(--med-green-dark);
+}
+
+.status-inactive {
+  background: #f1f1f1;
+  color: #444;
+}
+</style>
+
+<!-- Enhanced JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced animations
+    const card = document.querySelector('.employee-form-card');
+    if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px) scale(0.95)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+        }, 100);
+    }
+    
+    // Enhanced form interactions
+    const formInputs = document.querySelectorAll('.form-control, .form-select, textarea');
+    formInputs.forEach(input => {
+        // Enhanced focus states
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+            const isSecurityField = this.closest('.centered-security-section');
+            this.style.background = isSecurityField 
+                ? 'linear-gradient(135deg, #ffffff 0%, #fff5f5 100%)'
+                : 'linear-gradient(135deg, #ffffff 0%, #f8f7ff 100%)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+            this.style.background = '#ffffff';
+        });
+        
+        // Real-time validation with enhanced visuals
+        input.addEventListener('input', function() {
+            this.classList.remove('is-invalid', 'is-valid');
+            
+            if (this.hasAttribute('required') && !this.value.trim()) {
+                this.classList.add('is-invalid');
+                this.style.borderColor = 'var(--warning)';
+            } else if (this.value.trim()) {
+                this.classList.add('is-valid');
+                this.style.borderColor = 'var(--success)';
+            } else {
+                this.style.borderColor = '#e2e8f0';
+            }
+        });
+    });
+
+    // Password strength indicator
+    const passwordInput = document.querySelector('.password-input');
+    if (passwordInput) {
+        passwordInput.addEventListener('input', function() {
+            const strengthBar = document.querySelector('.password-strength-fill');
+            const password = this.value;
+            let strength = 0;
+
+            if (password.length >= 8) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+
+            strengthBar.style.width = strength + '%';
+            
+            if (strength < 50) {
+                strengthBar.style.background = 'var(--warning)';
+            } else if (strength < 75) {
+                strengthBar.style.background = 'var(--info)';
+            } else {
+                strengthBar.style.background = 'var(--success)';
+            }
+        });
+    }
+
+    // Phone number formatting
+    const phoneInput = document.querySelector('.phone-input');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.startsWith('0')) {
+                value = '+212' + value.substring(1);
+            }
+            if (value.length > 3) {
+                value = value.substring(0, 3) + ' ' + value.substring(3);
+            }
+            if (value.length > 7) {
+                value = value.substring(0, 7) + '-' + value.substring(7);
+            }
+            this.value = value;
+        });
+    }
+
+    // Date input handling - FIXED
+    const dateInput = document.querySelector('.date-input');
+    if (dateInput) {
+        // Set minimum date to today
+        const today = new Date();
+        const formattedToday = today.toISOString().split('T')[0];
+        dateInput.setAttribute('min', formattedToday);
+        
+        // Format display for better UX
+        dateInput.addEventListener('change', function() {
+            if (this.value) {
+                const date = new Date(this.value);
+                const formattedDate = date.toLocaleDateString('fr-FR');
+                this.setAttribute('title', `Date sélectionnée: ${formattedDate}`);
+            }
+        });
+        
+        // Add clear button functionality
+        const dateWrapper = dateInput.parentElement;
+        const clearButton = document.createElement('button');
+        clearButton.type = 'button';
+        clearButton.innerHTML = '<i class="fas fa-times"></i>';
+        clearButton.className = 'btn btn-sm btn-outline-secondary date-clear-btn';
+        clearButton.style.position = 'absolute';
+        clearButton.style.right = '10px';
+        clearButton.style.top = '50%';
+        clearButton.style.transform = 'translateY(-50%)';
+        clearButton.style.display = 'none';
+        
+        clearButton.addEventListener('click', function() {
+            dateInput.value = '';
+            dateInput.dispatchEvent(new Event('change'));
+            this.style.display = 'none';
+        });
+        
+        dateWrapper.style.position = 'relative';
+        dateWrapper.appendChild(clearButton);
+        
+        dateInput.addEventListener('input', function() {
+            clearButton.style.display = this.value ? 'block' : 'none';
+        });
+    }
+
+    // CIN validation
+    const cinInput = document.querySelector('input[name*="cin"]');
+    if (cinInput) {
+        cinInput.addEventListener('blur', function() {
+            const cinRegex = /^[A-Z0-9]{8,12}$/;
+            if (this.value && !cinRegex.test(this.value)) {
+                this.classList.add('is-invalid');
+                if (!this.nextElementSibling || !this.nextElementSibling.classList.contains('invalid-feedback')) {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'invalid-feedback';
+                    errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Format CIN invalide (8-12 caractères alphanumériques)';
+                    this.parentNode.appendChild(errorDiv);
+                }
+            }
+        });
+    }
+
+    // Status toggle
+    const statusInput = document.querySelector('input[name*="status"]');
+    if (statusInput) {
+        const statusBadges = document.querySelectorAll('.status-badge');
+        
+        // Initialize status toggle based on current value
+        if (statusInput.checked || statusInput.value === '1') {
+            statusBadges[0].classList.add('status-active');
+            statusBadges[1].classList.add('status-inactive');
+        } else {
+            statusBadges[0].classList.add('status-inactive');
+            statusBadges[1].classList.add('status-active');
+        }
+        
+        statusBadges.forEach(badge => {
+            badge.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                
+                // Update input value
+                if (statusInput.type === 'checkbox') {
+                    statusInput.checked = value === '1';
+                } else {
+                    statusInput.value = value;
+                }
+                
+                // Update badges appearance
+                statusBadges.forEach(b => {
+                    b.classList.remove('status-active', 'status-inactive');
+                    b.classList.add(b.getAttribute('data-value') === value ? 'status-active' : 'status-inactive');
+                });
+            });
+        });
+    }
+    
+    // Enhanced form submission
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            // Enhanced validation
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                    
+                    // Create enhanced error message
+                    if (!field.nextElementSibling || !field.nextElementSibling.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>Ce champ est obligatoire';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                }
+            });
+            
+            // Validate date specifically
+            const dateInput = form.querySelector('.date-input');
+            if (dateInput && dateInput.value) {
+                const selectedDate = new Date(dateInput.value);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (selectedDate < today) {
+                    isValid = false;
+                    dateInput.classList.add('is-invalid');
+                    if (!dateInput.nextElementSibling || !dateInput.nextElementSibling.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i>La date de recrutement ne peut pas être dans le passé';
+                        dateInput.parentNode.appendChild(errorDiv);
+                    }
+                }
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                
+                // Enhanced error display
+                const existingAlert = form.querySelector('.alert-danger');
+                if (existingAlert) existingAlert.remove();
+                
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger mt-3';
+                errorDiv.style.background = 'linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%)';
+                errorDiv.style.border = '1px solid var(--warning)';
+                errorDiv.style.borderRadius = 'var(--border-radius-sm)';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Veuillez corriger les erreurs ci-dessous avant de soumettre le formulaire.';
+                form.prepend(errorDiv);
+                
+                // Smooth scroll to first error
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    firstError.focus();
+                }
+            } else {
+                // Enhanced loading state
+                if (submitBtn) {
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Création de l\'employé...';
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
